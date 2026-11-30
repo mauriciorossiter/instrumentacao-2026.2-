@@ -29,7 +29,9 @@
 | f1-e1-cadeia ideal | entregue | — |
 | f1-e2-sensores nao ideais | entregue | — |
 | f1-e3-validacao funcional | em andamento | — | 
-| f2-e1-caracterizacao | parcialmente entregue | — |
+| f2-e1-caracterizacao | entregue | — |
+| f2-e2-estudo no dominio da eletricidade | parcialmente entregue | — |
+| f2-e3-e4-instrumentos nao ideais | entregue | — |
 
 ## Observações
 
