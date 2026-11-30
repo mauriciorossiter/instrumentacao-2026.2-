@@ -1,0 +1,426 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.4
+//
+
+model "modelo_RLC" {
+    configuration {
+        hil_device = "HIL404"
+        hil_configuration_id = 6
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 30
+        abs_tol = 1e-9
+        rel_tol = 1e-6
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component "core/Signal Controlled Voltage Source" Fonte_Torque_u {
+        }
+        [
+            position = 7812, 8180
+            rotation = right
+            scale = -1, 1
+        ]
+
+        component "core/Resistor" Amortecimento_R_b {
+            resistance = "0.05"
+        }
+        [
+            position = 7916, 8112
+        ]
+
+        component "core/Current Measurement" Velocidade_Angular_i {
+            sig_output = "True"
+        }
+        [
+            position = 8040, 8112
+        ]
+
+        component "core/Capacitor" Mola_Gravitacional_C {
+            capacitance = "0.2038736"
+        }
+        [
+            position = 8156, 8112
+        ]
+
+        component "core/Inductor" Inercia_L_J {
+            inductance = "0.5"
+            signal_access = "Public"
+        }
+        [
+            position = 8288, 8112
+        ]
+
+        component "core/Signal Controlled Voltage Source" Fonte_Correcao_vg {
+        }
+        [
+            position = 8392, 8180
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Voltage Measurement" Medidor_Vc {
+            sig_output = "True"
+        }
+        [
+            position = 8160, 8044
+        ]
+
+        component "core/Gain" Ganho_Inv_K {
+            gain = "0.2038736"
+        }
+        [
+            position = 8196, 7928
+        ]
+
+        component "core/Trigonometric function" Seno_Theta {
+        }
+        [
+            position = 8296, 7928
+        ]
+
+        component "core/Gain" Ganho_K {
+            gain = "4.905"
+        }
+        [
+            position = 8396, 7928
+        ]
+
+        component "core/Gain" Ganho_Sinal_s {
+            _tunable = "True"
+            gain = "-1"
+        }
+        [
+            position = 8496, 7928
+        ]
+
+        component "core/Sum" Soma_Vg {
+        }
+        [
+            position = 8588, 8000
+        ]
+
+        component "core/Step" Pulso_On {
+            step_time = "1000"
+        }
+        [
+            position = 7552, 8132
+        ]
+
+        component "core/Step" Pulso_Off {
+            final_value = "-1"
+            step_time = "1000.5"
+        }
+        [
+            position = 7520, 8180
+        ]
+
+        component "core/SCADA Input" Torque_Manual {
+            max = "4.905"
+            min = "-4.905"
+            unit = "N.m"
+        }
+        [
+            position = 7552, 8228
+        ]
+
+        component "core/Sum" Soma_Torque {
+            signs = "3"
+        }
+        [
+            position = 7632, 8180
+        ]
+
+        component "core/Probe" Probe_Theta {
+        }
+        [
+            position = 8296, 7848
+        ]
+
+        component "core/Probe" Probe_Omega {
+        }
+        [
+            position = 7988, 8012
+            scale = -1, 1
+        ]
+
+        component "core/Probe" Probe_Torque {
+        }
+        [
+            position = 7724, 8080
+        ]
+
+        component "core/Probe" Probe_Vg {
+        }
+        [
+            position = 8656, 7940
+        ]
+
+        junction J_a pe
+        [
+            position = 8096, 8112
+        ]
+
+        junction J_b pe
+        [
+            position = 8224, 8112
+        ]
+
+        junction S_th sp
+        [
+            position = 8248, 7928
+        ]
+
+        junction S_vg sp
+        [
+            position = 8620, 8000
+        ]
+
+        junction Junction1 sp
+        [
+            position = 8160, 8008
+        ]
+
+        junction Junction2 sp
+        [
+            position = 7684, 8180
+        ]
+
+        connect Fonte_Torque_u.p_node Amortecimento_R_b.p_node as Connection1
+        connect Amortecimento_R_b.n_node Velocidade_Angular_i.p_node as Connection2
+        connect Velocidade_Angular_i.n_node J_a as Connection3
+        connect J_a Mola_Gravitacional_C.p_node as Connection4
+        connect Medidor_Vc.p_node J_a as Connection5
+        connect Mola_Gravitacional_C.n_node J_b as Connection6
+        connect J_b Inercia_L_J.p_node as Connection7
+        connect Medidor_Vc.n_node J_b as Connection8
+        connect Inercia_L_J.n_node Fonte_Correcao_vg.n_node as Connection9
+        connect Ganho_Inv_K.out S_th as Connection14
+        connect S_th Seno_Theta.in as Connection15
+        connect Probe_Theta.in S_th as Connection16
+        connect Seno_Theta.out Ganho_K.in as Connection17
+        connect Ganho_K.out Ganho_Sinal_s.in as Connection18
+        connect Soma_Vg.out S_vg as Connection20
+        connect S_vg Fonte_Correcao_vg.in as Connection21
+        [
+            breakpoints = 8624, 8000; 8624, 8180
+        ]
+        connect Probe_Vg.in S_vg as Connection22
+        [
+            breakpoints = 8624, 7940; 8624, 8000
+        ]
+        connect Velocidade_Angular_i.out Probe_Omega.in as Connection23
+        connect Pulso_On.out Soma_Torque.in as Connection24
+        connect Pulso_Off.out Soma_Torque.in1 as Connection25
+        connect Torque_Manual.out Soma_Torque.in2 as Connection26
+        connect Soma_Vg.in Ganho_Sinal_s.out as Connection31
+        [
+            breakpoints = 8548, 7992; 8548, 7940
+        ]
+        connect Ganho_Inv_K.in Junction1 as Connection32
+        [
+            breakpoints = 8160, 7928; 8160, 8008; 8160, 8008
+        ]
+        connect Junction1 Medidor_Vc.out as Connection33
+        connect Soma_Vg.in1 Junction1 as Connection34
+        [
+            breakpoints = 8544, 8008; 8160, 8008
+        ]
+        connect Soma_Torque.out Junction2 as Connection36
+        connect Junction2 Fonte_Torque_u.in as Connection37
+        connect Probe_Torque.in Junction2 as Connection38
+        connect Fonte_Correcao_vg.p_node Fonte_Torque_u.n_node as Connection39
+    }
+
+    default {
+        "core/Capacitor" {
+            signal_access = "inherit"
+            capacitance = "1e-6"
+            initial_voltage = "0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Inductor" {
+            signal_access = "inherit"
+            inductance = "1e-3"
+            initial_current = "0.0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Resistor" {
+            resistance = "1"
+            param_set = ""
+        }
+
+        "core/SCADA Input" {
+            signal_access = "inherit"
+            addr = "0"
+            format = "real"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "real"
+            min = "-1e6"
+            max = "1e6"
+            def_value = "0"
+            unit = " "
+            execution_rate = "100e-6"
+        }
+
+        "core/Step" {
+            step_time = "1"
+            initial_value = "0"
+            final_value = "1"
+            signal_type = "real"
+            execution_rate = "100e-6"
+        }
+
+        "core/Sum" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Trigonometric function" {
+            trigonometric_fn = "sin"
+            angle = "Radians"
+            execution_rate = "inherit"
+        }
+
+        "core/Current Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+
+        "core/Signal Controlled Voltage Source" {
+            execution_rate = "inherit"
+        }
+
+        "core/Voltage Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+    }
+}

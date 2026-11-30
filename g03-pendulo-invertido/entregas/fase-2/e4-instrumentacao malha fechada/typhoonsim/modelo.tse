@@ -1,0 +1,1147 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.4
+//
+
+model "modelo-2" {
+    configuration {
+        hil_device = "HIL404"
+        hil_configuration_id = 6
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 30
+        abs_tol = 1e-9
+        rel_tol = 1e-6
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component "core/Signal Controlled Voltage Source" Fonte_Torque_u {
+        }
+        [
+            position = 7812, 8180
+            rotation = right
+            scale = -1, 1
+        ]
+
+        component "core/Resistor" Amortecimento_R_b {
+            resistance = "0.05"
+        }
+        [
+            position = 7916, 8112
+        ]
+
+        component "core/Current Measurement" Velocidade_Angular_i {
+            sig_output = "True"
+        }
+        [
+            position = 8040, 8112
+        ]
+
+        component "core/Capacitor" Mola_Gravitacional_C {
+            capacitance = "0.2038736"
+            initial_voltage = "0.0981"
+        }
+        [
+            position = 8156, 8112
+        ]
+
+        component "core/Inductor" Inercia_L_J {
+            inductance = "0.5"
+            signal_access = "Public"
+        }
+        [
+            position = 8288, 8112
+        ]
+
+        component "core/Signal Controlled Voltage Source" Fonte_Correcao_vg {
+        }
+        [
+            position = 8392, 8180
+            rotation = left
+            scale = -1, 1
+        ]
+
+        component "core/Voltage Measurement" Medidor_Vc {
+            sig_output = "True"
+        }
+        [
+            position = 8160, 8044
+        ]
+
+        component "core/Step" Pulso_On {
+            step_time = "1000"
+        }
+        [
+            position = 7540, 8072
+        ]
+
+        component "core/Step" Pulso_Off {
+            final_value = "-1"
+            step_time = "1000.5"
+        }
+        [
+            position = 7540, 8124
+        ]
+
+        component "core/SCADA Input" Torque_Manual {
+            max = "4.905"
+            min = "-4.905"
+            unit = "N.m"
+        }
+        [
+            position = 7540, 8188
+        ]
+
+        component "core/Sum" Soma_Torque {
+            signs = "4"
+        }
+        [
+            position = 7632, 8180
+        ]
+
+        component "core/Probe" Probe_Torque {
+        }
+        [
+            position = 7724, 8080
+        ]
+
+        component "core/Signal Controlled Voltage Source" Fonte_Disturbio_d {
+        }
+        [
+            position = 8096, 8244
+            scale = 1, -1
+        ]
+
+        component "core/SCADA Input" Perturbacao {
+            max = "2"
+            min = "-2"
+            unit = "N.m"
+        }
+        [
+            position = 7908, 8292
+        ]
+
+        component "core/Step" Pert_Degrau {
+            final_value = "0"
+            step_time = "3"
+        }
+        [
+            position = 7908, 8352
+        ]
+
+        component "core/Sum" Soma_Pert {
+            signs = "++"
+        }
+        [
+            position = 8020, 8324
+        ]
+
+        component "core/Voltage Measurement" Medidor_VL {
+            sig_output = "True"
+        }
+        [
+            position = 8288, 8044
+        ]
+
+        component "core/Gain" Ganho_Inv_K {
+            gain = "0.2038736"
+        }
+        [
+            position = 8224, 7912
+        ]
+
+        component "core/Trigonometric function" Seno_Theta {
+        }
+        [
+            position = 8348, 7912
+        ]
+
+        component "core/Gain" Ganho_K {
+            gain = "4.905"
+        }
+        [
+            position = 8460, 7912
+        ]
+
+        component "core/Gain" Ganho_Sinal_s {
+            gain = "-1"
+        }
+        [
+            position = 8572, 7912
+        ]
+
+        component "core/Sum" Soma_Vg {
+        }
+        [
+            position = 8692, 7984
+        ]
+
+        component "core/Probe" Probe_Theta_Ideal {
+        }
+        [
+            position = 8348, 7840
+        ]
+
+        component "core/Probe" Probe_Vg {
+        }
+        [
+            position = 8812, 7984
+        ]
+
+        component "core/Gain" Ganho_Inv_L {
+            gain = "2"
+        }
+        [
+            position = 8348, 7780
+        ]
+
+        component "core/Gain" Acc_Ganho_grav {
+            gain = "-2"
+        }
+        [
+            position = 8692, 7780
+        ]
+
+        component "core/SCADA Input" Referencia {
+            max = "0.3"
+            min = "-0.3"
+            unit = "rad"
+        }
+        [
+            position = 7864, 7312
+        ]
+
+        component "core/Step" Ref_Degrau {
+            final_value = "0"
+            step_time = "3"
+        }
+        [
+            position = 7864, 7260
+        ]
+
+        component "core/Sum" Soma_Ref {
+            signs = "++"
+        }
+        [
+            position = 7964, 7288
+        ]
+
+        component "core/Gain" Gyro_Ganho {
+            gain = "1.005"
+        }
+        [
+            position = 8144, 7680
+        ]
+
+        component "core/SCADA Input" Gyro_Vies {
+            def_value = "0.0087266"
+            max = "0.5"
+            min = "-0.5"
+            unit = "rad/s"
+        }
+        [
+            position = 8144, 7608
+        ]
+
+        component "core/Sum" Gyro_Soma_Vies {
+            signs = "++"
+        }
+        [
+            position = 8236, 7648
+        ]
+
+        component "core/Sum" Gyro_LPF_Erro {
+            signs = "+-"
+        }
+        [
+            position = 8348, 7656
+        ]
+
+        component "core/Gain" Gyro_LPF_Banda {
+            gain = "628.3185"
+        }
+        [
+            position = 8456, 7656
+        ]
+
+        component "core/Integrator" Gyro_LPF_Integ {
+            limit_lower = "-8.7266"
+            limit_output = "True"
+            limit_upper = "8.7266"
+        }
+        [
+            position = 8568, 7656
+        ]
+
+        component "core/Sum" Gyro_Atraso_Erro {
+            signs = "+-"
+        }
+        [
+            position = 8708, 7664
+        ]
+
+        component "core/Gain" Gyro_Atraso_Banda {
+            gain = "1000"
+        }
+        [
+            position = 8828, 7664
+        ]
+
+        component "core/Integrator" Gyro_Atraso_Integ {
+        }
+        [
+            position = 8948, 7664
+        ]
+
+        component "core/Probe" Probe_Omega_Real {
+        }
+        [
+            position = 9080, 7664
+        ]
+
+        component "core/SCADA Input" Acc_Offset {
+            def_value = "0.3924"
+            max = "5"
+            min = "-5"
+            unit = "m/s2"
+        }
+        [
+            position = 8144, 7440
+        ]
+
+        component "core/Sum" Acc_Soma_Offset {
+            signs = "++"
+        }
+        [
+            position = 8236, 7488
+        ]
+
+        component "core/Sum" Acc_LPF_Erro {
+            signs = "+-"
+        }
+        [
+            position = 8348, 7496
+        ]
+
+        component "core/Gain" Acc_LPF_Banda {
+            gain = "628.3185"
+        }
+        [
+            position = 8456, 7496
+        ]
+
+        component "core/Integrator" Acc_LPF_Integ {
+            limit_lower = "-19.62"
+            limit_output = "True"
+            limit_upper = "19.62"
+        }
+        [
+            position = 8568, 7496
+        ]
+
+        component "core/Sum" Acc_Atraso_Erro {
+            signs = "+-"
+        }
+        [
+            position = 8708, 7504
+        ]
+
+        component "core/Gain" Acc_Atraso_Banda {
+            gain = "1000"
+        }
+        [
+            position = 8828, 7504
+        ]
+
+        component "core/Integrator" Acc_Atraso_Integ {
+        }
+        [
+            position = 8948, 7504
+        ]
+
+        component "core/Gain" Acc_Ganho_Incl {
+            gain = "-0.101937"
+        }
+        [
+            position = 9080, 7504
+        ]
+
+        component "core/Probe" Probe_Theta_Acel {
+        }
+        [
+            position = 9192, 7504
+        ]
+
+        component "core/Probe" Probe_ft_Real {
+        }
+        [
+            position = 9080, 7424
+        ]
+
+        component "core/Gain" Acc_Ganho {
+            gain = "1.005"
+        }
+        [
+            position = 8144, 7496
+        ]
+
+        component "core/Gain" Acc_Ganho_r {
+            gain = "0.1"
+        }
+        [
+            position = 8440, 7588
+        ]
+
+        component "core/Sum" Acc_Soma_ft {
+            signs = "++"
+        }
+        [
+            position = 8820, 7436
+        ]
+
+        component "core/Probe" Probe_Omega_Ideal {
+        }
+        [
+            position = 8144, 7760
+        ]
+
+        component "core/Sum" CF_Erro {
+            signs = "+-"
+        }
+        [
+            position = 9200, 7424
+        ]
+
+        component "core/Gain" CF_Banda {
+            gain = "3.141593"
+        }
+        [
+            position = 9296, 7424
+        ]
+
+        component "core/Sum" CF_Soma {
+            signs = "++"
+        }
+        [
+            position = 9400, 7432
+        ]
+
+        component "core/Integrator" CF_Integ {
+        }
+        [
+            position = 9500, 7432
+        ]
+
+        component "core/Probe" Probe_Theta_Real {
+        }
+        [
+            position = 9600, 7432
+        ]
+
+        component "core/Gain" Chave_W_Ideal {
+            gain = "0"
+        }
+        [
+            position = 8120, 7064
+        ]
+
+        component "core/Gain" Chave_W_Real {
+        }
+        [
+            position = 8120, 7124
+        ]
+
+        component "core/Gain" Chave_Th_Ideal {
+            gain = "0"
+        }
+        [
+            position = 8120, 7184
+        ]
+
+        component "core/Gain" Chave_Th_Real {
+        }
+        [
+            position = 8120, 7244
+        ]
+
+        component "core/Sum" Soma_SelW {
+            signs = "++"
+        }
+        [
+            position = 8224, 7096
+        ]
+
+        component "core/Sum" Soma_SelTh {
+            signs = "++"
+        }
+        [
+            position = 8224, 7216
+        ]
+
+        component "core/Gain" Neg_thm {
+            gain = "-1"
+        }
+        [
+            position = 8320, 7216
+        ]
+
+        component "core/Sum" Soma_erro {
+            signs = "++"
+        }
+        [
+            position = 8404, 7224
+        ]
+
+        component "core/Gain" Ganho_Ki {
+            gain = "31.25"
+        }
+        [
+            position = 8488, 7224
+        ]
+
+        component "core/Integrator" Integ_I {
+            limit_lower = "-4.905"
+            limit_output = "True"
+            limit_upper = "4.905"
+        }
+        [
+            position = 8572, 7224
+        ]
+
+        component "core/Gain" Ganho_neg_Kp {
+            gain = "-27.4"
+        }
+        [
+            position = 8440, 7156
+        ]
+
+        component "core/Gain" Ganho_neg_Kd {
+            gain = "-5.2"
+        }
+        [
+            position = 8440, 7096
+        ]
+
+        component "core/Gain" Ganho_beta_Kp {
+            gain = "13.7"
+        }
+        [
+            position = 8440, 7288
+        ]
+
+        component "core/Sum" Soma_u {
+            signs = "4"
+        }
+        [
+            position = 8664, 7216
+        ]
+
+        component "core/Gain" Chave_Controle {
+            gain = "0"
+        }
+        [
+            position = 8752, 7216
+        ]
+
+        component "core/Sum" Atuador_Erro {
+            signs = "+-"
+        }
+        [
+            position = 8872, 7224
+        ]
+
+        component "core/Gain" Atuador_Banda {
+            _tunable = "True"
+            gain = "3000"
+        }
+        [
+            position = 8968, 7224
+        ]
+
+        component "core/Integrator" Atuador_Integ {
+            limit_lower = "-4.905"
+            limit_output = "True"
+            limit_upper = "4.905"
+        }
+        [
+            position = 9064, 7224
+        ]
+
+        component "core/Probe" Probe_Torque_Controle {
+        }
+        [
+            position = 9176, 7224
+        ]
+
+        component "core/Probe" Probe_Referencia {
+        }
+        [
+            position = 8440, 7344
+        ]
+
+        component "core/Probe" Probe_u {
+        }
+        [
+            position = 8748, 7128
+        ]
+
+        component "core/Probe" Probe_u1 {
+        }
+        [
+            position = 8824, 7128
+        ]
+
+        component "core/Probe" Probe_Perturbacao {
+        }
+        [
+            position = 8168, 8324
+        ]
+
+        junction J_a pe
+        [
+            position = 8096, 8112
+        ]
+
+        junction J_b pe
+        [
+            position = 8224, 8112
+        ]
+
+        junction Junction2 sp
+        [
+            position = 7684, 8180
+        ]
+
+        junction Junction3 pe
+        [
+            position = 8340, 8112
+        ]
+
+        junction Junction4 sp
+        [
+            position = 8160, 7992
+        ]
+
+        junction Junction5 sp
+        [
+            position = 8280, 7912
+        ]
+
+        junction Junction6 sp
+        [
+            position = 8752, 7984
+        ]
+
+        junction Junction7 sp
+        [
+            position = 8636, 7912
+        ]
+
+        junction Junction8 sp
+        [
+            position = 8620, 7656
+        ]
+
+        junction Junction9 sp
+        [
+            position = 9008, 7664
+        ]
+
+        junction Junction10 sp
+        [
+            position = 8620, 7496
+        ]
+
+        junction Junction11 sp
+        [
+            position = 9004, 7504
+        ]
+
+        junction Junction12 sp
+        [
+            position = 8040, 7760
+        ]
+
+        junction Junction13 sp
+        [
+            position = 9140, 7504
+        ]
+
+        junction Junction14 sp
+        [
+            position = 9540, 7432
+        ]
+
+        junction Junction15 sp
+        [
+            position = 8040, 7680
+        ]
+
+        junction Junction17 sp
+        [
+            position = 8280, 7840
+        ]
+
+        junction Junction18 sp
+        [
+            position = 8268, 7216
+        ]
+
+        junction Junction19 sp
+        [
+            position = 8356, 7288
+        ]
+
+        junction Junction20 sp
+        [
+            position = 9108, 7224
+        ]
+
+        junction Junction21 sp
+        [
+            position = 9008, 7640
+        ]
+
+        junction Junction22 sp
+        [
+            position = 8704, 7216
+        ]
+
+        junction Junction23 sp
+        [
+            position = 8792, 7216
+        ]
+
+        junction Junction24 sp
+        [
+            position = 8096, 8324
+        ]
+
+        connect Fonte_Torque_u.p_node Amortecimento_R_b.p_node as Connection1
+        connect Amortecimento_R_b.n_node Velocidade_Angular_i.p_node as Connection2
+        connect Velocidade_Angular_i.n_node J_a as Connection3
+        connect J_a Mola_Gravitacional_C.p_node as Connection4
+        connect Medidor_Vc.p_node J_a as Connection5
+        connect Mola_Gravitacional_C.n_node J_b as Connection6
+        connect J_b Inercia_L_J.p_node as Connection7
+        connect Medidor_Vc.n_node J_b as Connection8
+        connect Pulso_On.out Soma_Torque.in as Connection24
+        connect Pulso_Off.out Soma_Torque.in1 as Connection25
+        [
+            breakpoints = 7584, 8124; 7584, 8172
+        ]
+        connect Soma_Torque.out Junction2 as Connection36
+        connect Junction2 Fonte_Torque_u.in as Connection37
+        connect Probe_Torque.in Junction2 as Connection38
+        connect Fonte_Disturbio_d.n_node Fonte_Correcao_vg.p_node as Connection39
+        connect Fonte_Disturbio_d.p_node Fonte_Torque_u.n_node as Connection40
+        connect Perturbacao.out Soma_Pert.in as Connection15
+        connect Pert_Degrau.out Soma_Pert.in1 as Connection16
+        connect Medidor_VL.p_node J_b as Connection42
+        connect Inercia_L_J.n_node Junction3 as Connection43
+        connect Junction3 Fonte_Correcao_vg.n_node as Connection44
+        connect Medidor_VL.n_node Junction3 as Connection45
+        connect Seno_Theta.out Ganho_K.in as Connection48
+        connect Ganho_K.out Ganho_Sinal_s.in as Connection49
+        connect Medidor_Vc.out Junction4 as Connection51
+        connect Junction4 Ganho_Inv_K.in as Connection52
+        [
+            breakpoints = 8160, 7992; 8160, 7912
+        ]
+        connect Soma_Vg.in1 Junction4 as Connection53
+        connect Ganho_Inv_K.out Junction5 as Connection54
+        connect Junction5 Seno_Theta.in as Connection55
+        connect Soma_Vg.out Junction6 as Connection58
+        connect Junction6 Probe_Vg.in as Connection59
+        connect Fonte_Correcao_vg.in Junction6 as Connection60
+        connect Medidor_VL.out Ganho_Inv_L.in as Connection61
+        connect Ganho_Sinal_s.out Junction7 as Connection62
+        connect Junction7 Soma_Vg.in as Connection63
+        [
+            breakpoints = 8636, 7912; 8636, 7976
+        ]
+        connect Acc_Ganho_grav.in Junction7 as Connection64
+        connect Referencia.out Soma_Ref.in1 as Connection65
+        [
+            breakpoints = 7912, 7312; 7912, 7296
+        ]
+        connect Ref_Degrau.out Soma_Ref.in as Connection66
+        [
+            breakpoints = 7912, 7260; 7912, 7280
+        ]
+        connect Gyro_Vies.out Gyro_Soma_Vies.in as Connection68
+        [
+            breakpoints = 8184, 7608; 8184, 7640
+        ]
+        connect Gyro_Ganho.out Gyro_Soma_Vies.in1 as Connection69
+        [
+            breakpoints = 8184, 7680; 8184, 7656
+        ]
+        connect Gyro_Soma_Vies.out Gyro_LPF_Erro.in as Connection70
+        connect Gyro_LPF_Erro.out Gyro_LPF_Banda.in as Connection71
+        connect Gyro_LPF_Banda.out Gyro_LPF_Integ.in as Connection72
+        connect Gyro_Atraso_Erro.in Junction8 as Connection82
+        [
+            breakpoints = 8652, 7656
+        ]
+        connect Junction8 Gyro_LPF_Integ.out as Connection83
+        connect Gyro_LPF_Erro.in1 Junction8 as Connection84
+        [
+            breakpoints = 8296, 7664; 8296, 7712; 8620, 7712
+        ]
+        connect Gyro_Atraso_Erro.out Gyro_Atraso_Banda.in as Connection85
+        connect Gyro_Atraso_Banda.out Gyro_Atraso_Integ.in as Connection86
+        connect Gyro_Atraso_Integ.out Junction9 as Connection88
+        connect Junction9 Gyro_Atraso_Erro.in1 as Connection89
+        [
+            breakpoints = 9008, 7664; 9008, 7720; 8652, 7720; 8652, 7672
+        ]
+        connect Probe_Omega_Real.in Junction9 as Connection90
+        connect Acc_Offset.out Acc_Soma_Offset.in as Connection91
+        connect Acc_Soma_Offset.out Acc_LPF_Erro.in as Connection92
+        connect Acc_LPF_Erro.out Acc_LPF_Banda.in as Connection93
+        connect Acc_LPF_Banda.out Acc_LPF_Integ.in as Connection94
+        connect Acc_LPF_Integ.out Junction10 as Connection96
+        connect Junction10 Acc_Atraso_Erro.in as Connection97
+        connect Acc_LPF_Erro.in1 Junction10 as Connection98
+        [
+            breakpoints = 8304, 7504; 8304, 7548; 8620, 7548
+        ]
+        connect Acc_Atraso_Erro.out Acc_Atraso_Banda.in as Connection99
+        connect Acc_Atraso_Banda.out Acc_Atraso_Integ.in as Connection100
+        connect Acc_Atraso_Integ.out Junction11 as Connection102
+        connect Junction11 Acc_Atraso_Erro.in1 as Connection103
+        [
+            breakpoints = 9004, 7504; 9004, 7552; 8652, 7552; 8652, 7512
+        ]
+        connect Acc_Ganho_Incl.in Junction11 as Connection104
+        connect Probe_ft_Real.in Junction11 as Connection106
+        connect Acc_Ganho.out Acc_Soma_Offset.in1 as Connection107
+        connect Ganho_Inv_L.out Acc_Ganho_r.in as Connection108
+        [
+            breakpoints = 8396, 7780; 8396, 7588
+        ]
+        connect Acc_Soma_ft.out Acc_Ganho.in as Connection111
+        [
+            breakpoints = 8864, 7404; 8104, 7404; 8104, 7472
+        ]
+        connect Velocidade_Angular_i.out Junction12 as Connection114
+        connect Probe_Omega_Ideal.in Junction12 as Connection116
+        connect Acc_Ganho_Incl.out Junction13 as Connection117
+        connect Junction13 Probe_Theta_Acel.in as Connection118
+        connect CF_Erro.in Junction13 as Connection119
+        connect CF_Erro.out CF_Banda.in as Connection120
+        connect CF_Banda.out CF_Soma.in as Connection121
+        connect CF_Soma.out CF_Integ.in as Connection123
+        connect CF_Integ.out Junction14 as Connection125
+        connect Junction14 CF_Erro.in1 as Connection126
+        [
+            breakpoints = 9540, 7436; 9540, 7480; 9160, 7480; 9160, 7436
+        ]
+        connect Probe_Theta_Real.in Junction14 as Connection127
+        connect Chave_W_Ideal.out Soma_SelW.in as Connection128
+        [
+            breakpoints = 8156, 7064; 8176, 7064; 8176, 7088
+        ]
+        connect Chave_W_Real.out Soma_SelW.in1 as Connection129
+        [
+            breakpoints = 8176, 7124; 8176, 7104
+        ]
+        connect Soma_SelTh.in Chave_Th_Ideal.out as Connection130
+        [
+            breakpoints = 8176, 7208; 8176, 7184
+        ]
+        connect Chave_Th_Real.out Soma_SelTh.in1 as Connection131
+        [
+            breakpoints = 8176, 7244; 8176, 7224
+        ]
+        connect Junction12 Junction15 as Connection136
+        connect Junction15 Chave_W_Ideal.in as Connection137
+        [
+            breakpoints = 8040, 7680
+        ]
+        connect Gyro_Ganho.in Junction15 as Connection138
+        connect Probe_Theta_Ideal.in Junction17 as Connection142
+        connect Junction17 Junction5 as Connection143
+        connect Chave_Th_Ideal.in Junction17 as Connection144
+        [
+            breakpoints = 8056, 7184; 8056, 7840
+        ]
+        connect Chave_Th_Real.in Junction14 as Connection145
+        [
+            breakpoints = 8064, 7244; 8064, 7388; 8064, 7388; 8784, 7388; 9540, 7388; 9540, 7400
+        ]
+        connect Neg_thm.out Soma_erro.in as Connection147
+        connect Soma_erro.out Ganho_Ki.in as Connection149
+        connect Ganho_Ki.out Integ_I.in as Connection150
+        connect Soma_SelTh.out Junction18 as Connection151
+        connect Junction18 Neg_thm.in as Connection152
+        connect Ganho_neg_Kp.in Junction18 as Connection153
+        connect Soma_SelW.out Ganho_neg_Kd.in as Connection154
+        connect Soma_erro.in1 Junction19 as Connection155
+        connect Junction19 Soma_Ref.out as Connection156
+        [
+            breakpoints = 8356, 7288; 8004, 7288
+        ]
+        connect Ganho_beta_Kp.in Junction19 as Connection157
+        connect Integ_I.out Soma_u.in2 as Connection159
+        connect Ganho_neg_Kd.out Soma_u.in as Connection161
+        [
+            breakpoints = 8616, 7096; 8616, 7192
+        ]
+        connect Atuador_Erro.out Atuador_Banda.in as Connection165
+        connect Atuador_Banda.out Atuador_Integ.in as Connection166
+        connect Soma_Torque.in2 Torque_Manual.out as Connection168
+        connect Soma_Torque.in3 Junction20 as Connection174
+        [
+            breakpoints = 7576, 8204; 7576, 7036; 8624, 7036; 9080, 7036; 9080, 7036; 9108, 7036; 9108, 7212
+        ]
+        connect Probe_Torque_Controle.in Junction20 as Connection176
+        connect Soma_u.in3 Ganho_beta_Kp.out as Connection177
+        [
+            breakpoints = 8620, 7240; 8620, 7288
+        ]
+        connect Probe_Referencia.in Junction19 as Connection178
+        connect Acc_Soma_ft.in Acc_Ganho_r.out as Connection179
+        [
+            breakpoints = 8508, 7428; 8508, 7588
+        ]
+        connect Acc_Soma_ft.in1 Acc_Ganho_grav.out as Connection180
+        [
+            breakpoints = 8764, 7444; 8764, 7780
+        ]
+        connect Chave_W_Real.in Junction21 as Connection186
+        [
+            breakpoints = 8048, 7124; 8048, 7560; 8196, 7560; 8196, 7560; 9008, 7560
+        ]
+        connect Junction21 Junction9 as Connection187
+        connect CF_Soma.in1 Junction21 as Connection188
+        connect Soma_u.in1 Ganho_neg_Kp.out as Connection190
+        [
+            breakpoints = 8608, 7208; 8608, 7156
+        ]
+        connect Junction20 Atuador_Erro.in1 as Connection191
+        [
+            breakpoints = 9108, 7276; 8828, 7276; 8828, 7232
+        ]
+        connect Atuador_Integ.out Junction20 as Connection192
+        connect Soma_u.out Junction22 as Connection193
+        connect Junction22 Chave_Controle.in as Connection194
+        connect Probe_u.in Junction22 as Connection195
+        connect Chave_Controle.out Junction23 as Connection196
+        connect Junction23 Atuador_Erro.in as Connection197
+        connect Probe_u1.in Junction23 as Connection198
+        connect Soma_Pert.out Junction24 as Connection199
+        connect Junction24 Fonte_Disturbio_d.in as Connection200
+        connect Probe_Perturbacao.in Junction24 as Connection201
+        [
+            breakpoints = 8136, 8324; 8096, 8324
+        ]
+    }
+
+    default {
+        "core/Capacitor" {
+            signal_access = "inherit"
+            capacitance = "1e-6"
+            initial_voltage = "0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Inductor" {
+            signal_access = "inherit"
+            inductance = "1e-3"
+            initial_current = "0.0"
+            pole_shift_ignore = "False"
+            visible = "True"
+        }
+
+        "core/Integrator" {
+            show_reset = "none"
+            reset_type = "asynchronous"
+            show_init_condition = "internal"
+            init_value = "0"
+            limit_output = "False"
+            limit_upper = "inf"
+            limit_lower = "-inf"
+            show_state = "False"
+            state_port_type = "inherit"
+            tml_file = "gen_accumulator_integrator"
+            mode = "integrator"
+            execution_rate = "inherit"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Resistor" {
+            resistance = "1"
+            param_set = ""
+        }
+
+        "core/SCADA Input" {
+            signal_access = "inherit"
+            addr = "0"
+            format = "real"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "real"
+            min = "-1e6"
+            max = "1e6"
+            def_value = "0"
+            unit = " "
+            execution_rate = "100e-6"
+        }
+
+        "core/Step" {
+            step_time = "1"
+            initial_value = "0"
+            final_value = "1"
+            signal_type = "real"
+            execution_rate = "100e-6"
+        }
+
+        "core/Sum" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Trigonometric function" {
+            trigonometric_fn = "sin"
+            angle = "Radians"
+            execution_rate = "inherit"
+        }
+
+        "core/Current Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+
+        "core/Signal Controlled Voltage Source" {
+            execution_rate = "inherit"
+        }
+
+        "core/Voltage Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+    }
+}
