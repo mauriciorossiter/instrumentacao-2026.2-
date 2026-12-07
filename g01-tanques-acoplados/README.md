@@ -28,9 +28,11 @@ de Torricelli.
 | e3-correcoes-calculadas | Versão submetida não disponível nesta pasta | Modelo não disponível nesta pasta | [e3-correcoes-calculadas.pdf](devolutiva/e3-correcoes-calculadas.pdf) |
 | e4-serie-fourier | [relatorio.pdf](entregas/e4-serie-fourier/relatorio/relatorio.pdf) | [modelo.tse](entregas/e4-serie-fourier/typhoonsim/modelo.tse) e [instruções](entregas/e4-serie-fourier/typhoonsim/instrucoes.md) | — |
 | e5-cadeia-ideal | [relatorio.pdf](entregas/e5-cadeia-ideal/relatorio/relatorio.pdf) | [modelo.tse](entregas/e5-cadeia-ideal/typhoonsim/modelo.tse) e [instruções](entregas/e5-cadeia-ideal/typhoonsim/instrucoes.md) | — |
+| e6-dinamica-modulacao-am | [relatorio.pdf](entregas/e6-dinamica-modulacao-am/relatorio/relatorio.pdf) | [modelo.tse](entregas/e6-dinamica-modulacao-am/typhoonsim/modelo.tse) e [instruções](entregas/e6-dinamica-modulacao-am/typhoonsim/instrucoes.md) | — |
 
 Na reorganização, a numeração adotada é caracterização (1), sensibilidade (2),
-correções calculadas (3), série de Fourier (4) e projeto da cadeia ideal (5).
+correções calculadas (3), série de Fourier (4), projeto da cadeia ideal (5) e
+dinâmica, modulação AM e condicionamento (6).
 O PDF de correções calculadas é
 armazenado como devolutiva, conforme a orientação recebida.
 
@@ -38,6 +40,38 @@ Os PDFs e os modelos foram apenas movidos e renomeados, preservando seu conteúd
 Os modelos de caracterização e sensibilidade precisam ser adicionados como
 `typhoonsim/modelo.tse` nas respectivas entregas. As instruções dessas duas etapas
 registram os parâmetros dos relatórios e a ausência do arquivo de modelo.
+
+## Fase 2
+
+A [Entrega 02 - equivalente elétrico](entregas/fase-2/e2-equivalente-eletrico/readme.md)
+inclui modelo nativo, circuito, relatório e apresentação. Os nove ensaios
+foram executados no TyphoonSim offline, e os controles de k2 e vazão foram
+testados no SCADA Standalone. A entrega identifica o modo usado, sem VHIL.
+
+| Entrega | Relatório | Simulação | Apresentação | Estado |
+|---|---|---|---|---|
+| e1-caracterizacao | [relatorio.pdf](entregas/fase-2/e1-caracterizacao/relatorio/relatorio.pdf) e [figuras](entregas/fase-2/e1-caracterizacao/relatorio/figuras/) | [instrucoes.md](entregas/fase-2/e1-caracterizacao/simulacao/instrucoes.md), scripts, [resultados](entregas/fase-2/e1-caracterizacao/simulacao/resultados.md) e [CSVs](entregas/fase-2/e1-caracterizacao/simulacao/dados/) | [apresentacao.pdf](entregas/fase-2/e1-caracterizacao/apresentacao/apresentacao.pdf) e [gravação](entregas/fase-2/e1-caracterizacao/apresentacao/gravacao.mp4) | Organizada para submissão |
+
+A Fase 2 usa a estrutura específica solicitada em `e1-caracterizacao-git.pdf`:
+
+```text
+entregas/fase-2/e1-caracterizacao/
+  relatorio/relatorio.pdf
+  relatorio/figuras/fig-01-diagrama-blocos.png
+  simulacao/instrucoes.md
+  simulacao/tanques.py
+  simulacao/complementos.py
+  simulacao/requirements.txt
+  simulacao/resultados.md
+  simulacao/dados/
+  apresentacao/apresentacao.pdf
+  apresentacao/gravacao.mp4
+```
+
+O relatório fornecido foi preservado. As instruções permitem reproduzir os
+ensaios em Python, as figuras e os CSVs. A gravação é material complementar.
+O título do PR desta etapa é
+`g01 — Fase 2, Entrega 1: Caracterização da Planta`.
 
 ## Organização e próximos PRs
 
@@ -62,6 +96,11 @@ use `g01 — Devolutiva N: Nome da Entrega` e preserve o relatório submetido em
 
 Para a entrega da cadeia ideal, use o título
 `g01 — Entrega 5: Projeto da Cadeia Ideal`.
+
+Para a entrega de dinâmica e AM, use o título
+`g01 — Entrega 6: Dinâmica de primeira ordem, modulação AM e condicionamento`.
+O [circuito equivalente](entregas/e6-dinamica-modulacao-am/relatorio/figuras/circuito-equivalente.png)
+fica junto ao relatório, com uma versão SVG na mesma pasta de figuras.
 
 ## Observações
 
